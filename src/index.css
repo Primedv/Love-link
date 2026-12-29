@@ -1,0 +1,468 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ========================================================================= */
+/* LOVE LINK — Dual Tokenized Theme System                                   */
+/* Light: "Blush Daylight" | Dark: "Candlelit Night"                         */
+/* Runtime tokens are applied by ThemeProvider from src/theme/tokens.ts      */
+/* ========================================================================= */
+:root {
+  --bg: #FFF7F2;
+  --bg-2: #FFEFE8;
+  --surface: #FFFFFF;
+  --surface-2: #FFF1EA;
+  --border: #F2DED6;
+  --primary: #E85D75;
+  --primary-hover: #D64B64;
+  --primary-soft: rgba(232, 93, 117, 0.12);
+  --accent: #C98A3E;
+  --accent-soft: rgba(201, 138, 62, 0.14);
+  --plum: #8B5CF6;
+  --glow: #8B5CF6;
+  --glow-soft: rgba(139, 92, 246, 0.12);
+  --text: #221A26;
+  --text-2: #6E5F78;
+  --success: #6FCF97;
+  --danger: #D6455D;
+  --warn: #B87A14;
+  --on-primary: #221A26;
+  --on-accent: #221A26;
+  --on-success: #162A1E;
+  --on-plum: #FFFFFF;
+  --media-bg: #171019;
+  --media-text: #F5EEF7;
+  --media-text-muted: #D6CBE0;
+  --media-scrim: rgba(14, 10, 18, 0.86);
+  --media-control-bg: rgba(255, 255, 255, 0.18);
+  --media-control-hover: rgba(255, 255, 255, 0.30);
+  --media-overlay-bg: rgba(14, 10, 18, 0.84);
+  --media-border: rgba(255, 255, 255, 0.22);
+  --qr-bg: #FFFFFF;
+  --qr-fg: #221A26;
+  --qr-caption: #6E5F78;
+  --card-inner-highlight: rgba(255, 255, 255, 0.85);
+  --card-shadow: 0 22px 52px -22px rgba(34, 26, 38, 0.16);
+  --card-shadow-hover: 0 28px 60px -20px rgba(232, 93, 117, 0.22);
+  --scrim: rgba(34, 26, 38, 0.45);
+  --grain-opacity: 0;
+  --font-scale: 1;
+
+  /* Motion System Tokens */
+  --dur-micro: 120ms;
+  --dur-std: 240ms;
+  --dur-emphasis: 380ms;
+  --dur-reveal: 600ms;
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-micro: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html.dark {
+  --bg: #0E0A12;
+  --bg-2: #140E1A;
+  --surface: #171019;
+  --surface-2: #1F1626;
+  --border: #33243D;
+  --primary: #F26D8A;
+  --primary-hover: #F6829B;
+  --primary-soft: rgba(242, 109, 138, 0.14);
+  --accent: #E8C07D;
+  --accent-soft: rgba(232, 192, 125, 0.15);
+  --plum: #8B5CF6;
+  --glow: #8B5CF6;
+  --glow-soft: rgba(139, 92, 246, 0.22);
+  --text: #F5EEF7;
+  --text-2: #B8A9C2;
+  --success: #6FCF97;
+  --danger: #F26D8A;
+  --warn: #E8C07D;
+  --on-primary: #0E0A12;
+  --on-accent: #0E0A12;
+  --on-success: #0E0A12;
+  --on-plum: #0E0A12;
+  --media-bg: #0E0A12;
+  --media-text: #F5EEF7;
+  --media-text-muted: #D6CBE0;
+  --media-scrim: rgba(14, 10, 18, 0.88);
+  --media-control-bg: rgba(255, 255, 255, 0.16);
+  --media-control-hover: rgba(255, 255, 255, 0.28);
+  --media-overlay-bg: rgba(14, 10, 18, 0.84);
+  --media-border: rgba(255, 255, 255, 0.20);
+  --qr-bg: #FFFFFF;
+  --qr-fg: #140E1A;
+  --qr-caption: #6E5F78;
+  --card-inner-highlight: rgba(255, 255, 255, 0.06);
+  --card-shadow: 0 26px 64px -22px rgba(0, 0, 0, 0.72);
+  --card-shadow-hover: 0 32px 72px -18px rgba(242, 109, 138, 0.24);
+  --scrim: rgba(6, 4, 10, 0.68);
+  --grain-opacity: 0.03;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: calc(16px * var(--font-scale));
+    background-color: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color var(--dur-std) var(--ease-micro), color var(--dur-std) var(--ease-micro);
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Safe area utilities for notched mobile viewports */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.pb-safe {
+  padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
+}
+.px-safe {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Subtle 3% grain overlay for Candlelit Night */
+.grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Ambient romantic backdrop */
+.ll-backdrop {
+  background:
+    radial-gradient(ellipse 68% 42% at 50% -6%, var(--primary-soft), transparent 65%),
+    radial-gradient(ellipse 52% 40% at 88% 92%, var(--glow-soft), transparent 65%),
+    var(--bg);
+}
+
+/* Subtle radial rose glow behind the room name */
+.ll-room-glow {
+  position: relative;
+}
+.ll-room-glow::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: -14px -28px;
+  z-index: 0;
+  background: radial-gradient(ellipse at center, var(--primary-soft) 0%, transparent 72%);
+  filter: blur(8px);
+}
+
+/* Tactile Card with 1px inner highlight */
+.ll-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow), inset 0 1px 0 var(--card-inner-highlight);
+  transition:
+    transform var(--dur-std) var(--ease-enter),
+    box-shadow var(--dur-std) var(--ease-enter),
+    border-color var(--dur-micro) var(--ease-micro);
+}
+
+/* Card hover (web/tablet): lift 2px + shadow bloom */
+.ll-card-hover:hover {
+  transform: translate3d(0, -2px, 0);
+  box-shadow: var(--card-shadow-hover), inset 0 1px 0 var(--card-inner-highlight);
+  border-color: var(--primary);
+}
+
+/* Micro chip & press feedback (120ms) */
+.ll-chip {
+  transition:
+    background-color var(--dur-micro) var(--ease-micro),
+    border-color var(--dur-micro) var(--ease-micro),
+    color var(--dur-micro) var(--ease-micro),
+    transform var(--dur-micro) var(--ease-micro);
+}
+
+.ll-press {
+  transition:
+    transform var(--dur-micro) var(--ease-micro),
+    opacity var(--dur-micro) var(--ease-micro),
+    background-color var(--dur-micro) var(--ease-micro),
+    border-color var(--dur-micro) var(--ease-micro);
+}
+.ll-press:active {
+  transform: scale(0.98);
+}
+
+/* ========================================================================= */
+/* Signature Motion Keyframes                                                */
+/* ========================================================================= */
+@keyframes llPageEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes llOpacityFade {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes llStaggerIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* 180° flip reveal with depth shadow */
+@keyframes llRevealFlip180 {
+  0% {
+    opacity: 0.25;
+    transform: perspective(1200px) rotateY(180deg) scale(0.96);
+    box-shadow: 0 38px 75px -18px rgba(0, 0, 0, 0.5);
+  }
+  50% {
+    opacity: 0.85;
+    transform: perspective(1200px) rotateY(85deg) scale(0.98);
+    box-shadow: 0 42px 84px -20px rgba(0, 0, 0, 0.55);
+  }
+  80% {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(-4deg) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(0deg) scale(1);
+    box-shadow: var(--card-shadow), inset 0 1px 0 var(--card-inner-highlight);
+  }
+}
+
+/* HeartPulse CTA: 0.9 → 1.05 → 1 with soft glow ring */
+@keyframes llHeartPulseScale {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 var(--primary-soft);
+  }
+  28% {
+    transform: scale(0.9);
+    box-shadow: 0 0 0 4px var(--primary-soft);
+  }
+  65% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 12px transparent;
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+/* Slow breathing glow on active turn indicator (2s loop) */
+@keyframes llTurnBreath {
+  0%, 100% {
+    box-shadow: 0 0 0 0 var(--primary-soft);
+  }
+  50% {
+    box-shadow: 0 0 0 7px transparent, 0 0 18px 2px var(--primary-soft);
+  }
+}
+
+@keyframes llSoftPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.62; }
+}
+
+@keyframes llGoldShimmer {
+  0% { background-position: -180% 0; }
+  100% { background-position: 220% 0; }
+}
+
+@keyframes llFloatHeart {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.75);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(var(--drift-x, 0px), -26px, 0) scale(1.08);
+  }
+  80% {
+    opacity: 0.88;
+    transform: translate3d(calc(var(--drift-x, 0px) * 1.4), -140px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--drift-x, 0px) * 1.6), -185px, 0) scale(0.86);
+  }
+}
+
+@keyframes llSheetUp {
+  0% {
+    opacity: 0.5;
+    transform: translate3d(0, 100%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes llSkeletonPulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.82; }
+}
+
+.ll-page-enter {
+  animation: llPageEnter var(--dur-std) var(--ease-enter) both;
+}
+
+.ll-opacity-fade {
+  animation: llOpacityFade var(--dur-micro) ease both;
+}
+
+.ll-stagger-in {
+  animation: llStaggerIn var(--dur-emphasis) var(--ease-enter) both;
+}
+
+.ll-reveal-flip-180 {
+  backface-visibility: visible;
+  transform-style: preserve-3d;
+  animation: llRevealFlip180 var(--dur-reveal) var(--ease-enter) both;
+}
+
+.ll-heart-pulse-wrap {
+  display: inline-flex;
+  border-radius: 0.75rem;
+}
+.ll-heart-pulse-wrap.is-pulsing {
+  animation: llHeartPulseScale var(--dur-emphasis) var(--ease-enter) both;
+}
+
+.ll-turn-breath {
+  animation: llTurnBreath 2s ease-in-out infinite;
+}
+
+.ll-soft-pulse {
+  animation: llSoftPulse 1.8s ease-in-out infinite;
+}
+
+.ll-gold-shimmer {
+  background-image: linear-gradient(
+    110deg,
+    var(--text) 32%,
+    var(--accent) 48%,
+    var(--text) 64%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  animation: llGoldShimmer 900ms var(--ease-enter) 1 forwards;
+}
+
+.ll-float-heart {
+  animation: llFloatHeart 2.1s var(--ease-enter) forwards;
+  will-change: transform, opacity;
+}
+
+.ll-sheet-up {
+  animation: llSheetUp var(--dur-emphasis) var(--ease-enter) both;
+}
+
+.ll-skeleton {
+  background-color: var(--surface-2);
+  animation: llSkeletonPulse 1.5s ease-in-out infinite;
+}
+
+.subtle-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.subtle-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.subtle-scroll::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+/* Reduced motion: opacity-only crossfades, no particles, no shimmer, no flip */
+html.reduce-motion .ll-page-enter,
+html.reduce-motion .ll-stagger-in,
+html.reduce-motion .ll-reveal-flip-180,
+html.reduce-motion .ll-sheet-up {
+  animation: llOpacityFade var(--dur-micro) ease both !important;
+  transform: none !important;
+}
+html.reduce-motion .ll-card-hover:hover,
+html.reduce-motion .ll-press:active {
+  transform: none !important;
+}
+html.reduce-motion .ll-turn-breath,
+html.reduce-motion .ll-soft-pulse,
+html.reduce-motion .ll-heart-pulse-wrap.is-pulsing,
+html.reduce-motion .ll-float-heart,
+html.reduce-motion .ll-skeleton {
+  animation: none !important;
+}
+html.reduce-motion .ll-gold-shimmer {
+  background-image: none !important;
+  color: var(--text) !important;
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ll-page-enter,
+  .ll-stagger-in,
+  .ll-reveal-flip-180,
+  .ll-sheet-up {
+    animation: llOpacityFade var(--dur-micro) ease both !important;
+    transform: none !important;
+  }
+  .ll-turn-breath,
+  .ll-soft-pulse,
+  .ll-heart-pulse-wrap.is-pulsing,
+  .ll-float-heart,
+  .ll-skeleton {
+    animation: none !important;
+  }
+  .ll-gold-shimmer {
+    background-image: none !important;
+    color: var(--text) !important;
+    animation: none !important;
+  }
+}

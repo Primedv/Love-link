@@ -1,0 +1,6 @@
+{
+  "name": "Fireside",
+  "description": "An intimate long-distance couples game with private Hideaways, six card games, customizable mood intensities, and optional voice and video.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
